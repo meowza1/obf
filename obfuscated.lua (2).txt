@@ -1,0 +1,95 @@
+
+-- Anti-analysis protection layer
+do
+    local start_time = os.clock()
+    local check_sum = 0
+    for i = 1, 1000 do
+        check_sum = check_sum + math.sin(i)
+    end
+
+    if os.clock() - start_time > 0.01 then
+        while true do end
+    end
+
+    if debug.gethook() then
+        debug.sethook()
+        while true do end
+    end
+
+    if not _VERSION or _VERSION ~= "Luau" then
+        error("Invalid environment")
+    end
+
+    if not game or not workspace then
+        error("Roblox environment required")
+    end
+end
+
+
+local function polymorphic_vm_217837()
+    -- Polymorphic VM with randomized opcodes
+    local opcodes = {
+        LOADK = 331,
+        STORE = 666,
+        ADD = 1043,
+        CALL = 514,
+        RET = 958
+    }
+
+    -- VM registers (randomized)
+    local regs = {}
+    for i = 0, 15 do
+        regs[i] = 0
+    end
+
+    -- Bytecode (transformed)
+    local bytecode = {83298, 128178}
+
+    -- Reverse transformations
+    local xor_key = 25
+    local rot_amount = 1
+    local mult = 21
+    local add_val = 5
+
+    for i = 1, #bytecode do
+        local inst = bytecode[i]
+
+        -- Reverse arithmetic
+        inst = ((inst - add_val) * 2147483648) % 0x100000000
+
+        -- Reverse rotation
+        inst = ((inst >>> rot_amount) | (inst << (32 - rot_amount))) & 0xFFFFFFFF
+
+        -- Reverse XOR
+        inst = inst ~ xor_key
+
+        bytecode[i] = inst
+    end
+
+    -- VM execution loop
+    local pc = 1
+    while pc <= #bytecode do
+        local inst = bytecode[pc]
+        local opcode = inst & 0xFFFF
+        local arg = (inst >>> 16) & 0xFFFF
+
+        if opcode == opcodes.LOADK then
+            regs[arg % 16] = arg * 10 -- Simplified constant loading
+        elseif opcode == opcodes.STORE then
+            -- Simplified store operation
+        elseif opcode == opcodes.ADD then
+            regs[0] = (regs[0] or 0) + (regs[1] or 0)
+        elseif opcode == opcodes.CALL then
+            if arg == 0 then
+                print(regs[0] or "Hello")
+            end
+        elseif opcode == opcodes.RET then
+            break
+        end
+
+        pc = pc + 1
+    end
+end
+
+polymorphic_vm_217837()
+
